@@ -1,0 +1,7 @@
+GPU 500FPS optimization attempt
+
+- Added a fast non-textured OpenCL kernel: renderFrameFlat
+- Flat path is selected automatically when no texture/normal map is active.
+- Textured path remains available but is still slower due to texture-state batching and sampling cost.
+- Public API is unchanged.
+- File name kept as hyolib.zip.

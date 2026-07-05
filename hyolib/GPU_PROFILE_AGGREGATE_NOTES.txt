@@ -1,0 +1,5 @@
+2026-07-05
+- Engine CPU profiling is now aggregated per displayed frame.
+- Removed noisy per-object [hyolib CPU] spam.
+- FastGraphics.flush prints one CPU frame line plus one FRAME line at the selected interval.
+- Existing public API unchanged.

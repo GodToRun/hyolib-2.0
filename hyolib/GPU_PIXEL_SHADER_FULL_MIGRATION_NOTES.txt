@@ -1,0 +1,31 @@
+Pixel shader migration update
+=============================
+
+Normal map sampling, specular adjustment, base color fallback, texture sampling,
+alpha cutout, and final color multiplication were moved out of the rasterizer
+body and into the user-overridable frag(...) pixel shader.
+
+New full frag signature:
+
+inline int frag(__global const int *texAtlas, __global const int *texDesc,
+                __global const int *normalAtlas, __global const int *normalDesc,
+                int texId, int normalId, int color,
+                float light, float spec, float u, float v, float invZ) {
+    ...
+}
+
+Return -1 to discard a pixel.
+
+Body-only shader strings are still supported. In body-only mode these variables
+are already declared for you:
+
+int tex;
+int normal;
+int color;
+float light;
+float spec;
+float u;
+float v;
+float invZ;
+
+Default behavior is preserved by the default frag body.

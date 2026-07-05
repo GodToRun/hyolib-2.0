@@ -1,0 +1,19 @@
+Large triangle optimization added.
+
+Problem found from logs:
+- Very few huge triangles could create thousands of tile references.
+- Example: tris=4, tileRefs=3990, nonEmpty=1900.
+- That made upload/gpu+read spike and FPS stick near 60.
+
+Change:
+- If one triangle overlaps >= 256 tiles, it is stored once in largeIndices.
+- Normal/small triangles still use 16x16 tile binning + local memory.
+- Kernel renders normal tile list first, then tests the small largeIndices list per pixel.
+- Public API unchanged.
+
+New stat field:
+- large=<count>
+
+Expected:
+- tileRefs should drop sharply during screen-covering polygon cases.
+- large should rise when skybox/ground/huge clipped triangles appear.

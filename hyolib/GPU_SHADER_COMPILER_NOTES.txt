@@ -1,0 +1,18 @@
+Added first-pass pixel shader compiler.
+
+This is a tiny DSL -> int bytecode compiler. The GPU reads shader bytecode through
+an OpenCL int buffer and interprets it per pixel.
+
+Usage:
+    fastGraphics.setPixelShader("default");
+    fastGraphics.setPixelShader("return tex;");
+    fastGraphics.setPixelShader("return color;");
+    fastGraphics.setPixelShader("return tex * light;");
+    fastGraphics.setPixelShader("return tex * light + spec;");
+    fastGraphics.setPixelShader("return grayscale(tex);");
+    fastGraphics.setPixelShader("return normal;");
+
+This is not native GPU machine-code generation. OpenCL cannot safely execute
+arbitrary runtime binary code from Java. This version uses a bytecode interpreter
+inside the OpenCL kernel, which is the correct portable route for a custom shader
+language.

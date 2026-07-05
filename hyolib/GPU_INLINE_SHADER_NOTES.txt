@@ -1,0 +1,40 @@
+Inline pixel shader update
+==========================
+
+New API:
+
+    engine.bindPixelShader("return mulColor(tex, light, spec);");
+
+The shader source is inserted inline into the OpenCL rasterizer and compiled into a GPU kernel.
+Compilation happens once per unique shader source. Later bindPixelShader() calls reuse the cached kernel.
+
+Available variables inside shader code:
+
+    int tex       // sampled color texture, or triangle base color if no texture
+    int normal    // sampled normal texture, or 0xffffffff if no normal texture
+    int color     // triangle base ARGB color
+    float light   // interpolated diffuse light value
+    float spec    // interpolated specular/additive value
+    float u, v    // perspective-correct UV
+    float invZ    // interpolated 1/z depth value
+
+Available helpers:
+
+    int packARGB(int a, int r, int g, int b)
+    int mulColor(int argb, float light, float spec)
+    int grayscale(int argb)
+
+Examples:
+
+    engine.bindPixelShader("return tex;");
+    engine.bindPixelShader("return color;");
+    engine.bindPixelShader("return normal;");
+    engine.bindPixelShader("return grayscale(tex);");
+    engine.bindPixelShader("return mulColor(tex, light, spec);");
+    engine.bindPixelShader("return packARGB((tex>>24)&255, 255-((tex>>16)&255), 255-((tex>>8)&255), 255-(tex&255));");
+
+Implementation note:
+
+This uses shader-batch rendering. If bindPixelShader() is called after triangles are queued,
+the old shader batch is rendered into a persistent GPU framebuffer/depth buffer without CPU readback.
+The final flush reads the framebuffer once.

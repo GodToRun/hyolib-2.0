@@ -1,0 +1,14 @@
+GPU diagnostics build.
+
+This version returns to the 350-FPS tile-binning baseline and only adds optional counters.
+Enable with:
+
+    hyolib.opencl.GpuTriangleRenderer.printStats = true;
+
+It prints every 60 rendered frames:
+- tris: queued triangle count
+- tileRefs: total triangle references after binning
+- avgRefs/maxRefs: how crowded tiles are
+- bin/upload/gpu+read timings
+
+Keep printStats=false when measuring final FPS.

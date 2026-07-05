@@ -1,0 +1,5 @@
+GPU local-tile optimization:
+- renderFrame now launches one 256-thread work-group per 16x16 tile.
+- Each work-group copies tile triangle indices into __local memory in chunks of 256.
+- All pixels in the tile reuse that local list instead of every pixel reading tileIndices from global memory.
+- Public hyolib API unchanged.

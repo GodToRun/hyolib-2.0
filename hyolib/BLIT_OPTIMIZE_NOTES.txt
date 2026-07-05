@@ -1,0 +1,8 @@
+BLIT/CLEAR OPTIMIZATION
+- GPU path no longer clears Java framebuffer/depth arrays in FastGraphics.init().
+  The OpenCL render kernel writes every pixel, so the previous Arrays.fill() calls
+  were pure CPU overhead.
+- CPU buffers are cleared lazily only when the CPU rasterizer path is actually used.
+- Empty GPU frames still clear the pixel array before blitting so stale frames do not remain.
+- fbuf/front buffer allocation is now lazy; normal render path does not allocate it.
+- FastGraphics.flush() uses non-scaling drawImage(buf, 0, 0, null) when sizes match.

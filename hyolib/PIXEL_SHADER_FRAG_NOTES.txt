@@ -1,0 +1,16 @@
+Pixel shader update
+===================
+
+bindPixelShader now accepts a full inline OpenCL function named frag.
+The rasterizer calls:
+
+    frag(tex, normal, color, light, spec, u, v, invZ)
+
+Signature:
+
+    inline int frag(int tex, int normal, int color, float light, float spec, float u, float v, float invZ) {
+        return tex;
+    }
+
+The old body-only form such as "return tex;" is still accepted for compatibility, but the preferred form is the full frag function above.
+PixelShaderCompiler.java was removed because the bytecode interpreter path is no longer used.

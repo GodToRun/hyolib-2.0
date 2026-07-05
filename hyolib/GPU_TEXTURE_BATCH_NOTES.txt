@@ -1,0 +1,5 @@
+Texture batching update:
+- Texture changes no longer force GPU flush.
+- GpuTriangleRenderer packs all used textures into one int atlas and stores per-triangle textureId.
+- Kernel samples the atlas using per-texture descriptor: offset,w,h,enabled.
+- Normal maps use the same atlas/descriptor mechanism.

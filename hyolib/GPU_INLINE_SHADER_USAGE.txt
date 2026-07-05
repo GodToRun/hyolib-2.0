@@ -1,0 +1,41 @@
+hyolib inline pixel shader usage
+=================================
+
+Use only inline body/expression. Do NOT write the function wrapper.
+The engine automatically generates:
+
+    inline int userPixelShader(int tex, int normal, int color,
+                               float light, float spec,
+                               float u, float v, float invZ) {
+        // your code here
+    }
+
+Examples:
+
+    engine.bindPixelShader("tex");
+    engine.bindPixelShader("color");
+    engine.bindPixelShader("normal");
+    engine.bindPixelShader("grayscale(tex)");
+    engine.bindPixelShader("mulColor(tex, light, spec)");
+    engine.bindPixelShader("packARGB((tex>>24)&255, 255, 0, 0)");
+
+Multi-line is also allowed, but include return yourself:
+
+    engine.bindPixelShader("""
+        float l = light * 0.5f + 0.5f;
+        return mulColor(tex, l, spec);
+    """);
+
+Available variables in shader:
+    int tex      : sampled texture ARGB
+    int normal   : sampled normal texture ARGB / fallback normal color
+    int color    : vertex/base color ARGB
+    float light  : interpolated diffuse light
+    float spec   : interpolated specular term
+    float u, v   : interpolated UV
+    float invZ   : interpolated 1/z
+
+Available helper functions:
+    packARGB(a,r,g,b)
+    mulColor(argb, light, spec)
+    grayscale(argb)

@@ -1,0 +1,27 @@
+Pixel shader built-ins (OpenCL C, snake_case)
+
+Preferred shader form:
+
+inline int frag(__global const int *texAtlas, __global const int *texDesc,
+                __global const int *normalAtlas, __global const int *normalDesc,
+                int texId, int normalId, int color,
+                float light, float spec, float u, float v, float invZ) {
+    int tex = sample_texture(texAtlas, texDesc, texId, u, v, color);
+    if (get_a(tex) < 100) return -2;
+    float3 n = sample_normal(normalAtlas, normalDesc, normalId, u, v);
+    return shade_standard(tex, color, light, spec, n);
+}
+
+Available built-ins:
+- sample_texture(atlas, desc, id, u, v, fallback)
+- sample_normal(atlas, desc, id, u, v)
+- unpack_argb(color)
+- pack_float4(float4)
+- pack_argb(a, r, g, b)
+- get_a/get_r/get_g/get_b(color)
+- tint_color(tex, color)
+- mul_color(color, light, spec)
+- shade_standard(tex, color, light, spec, normal)
+- grayscale(color)
+
+Return -1 to discard a pixel.

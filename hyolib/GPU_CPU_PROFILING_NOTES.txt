@@ -1,0 +1,29 @@
+hyolib CPU/GPU profiling patch
+==============================
+
+Added diagnostic counters without changing the public rendering API.
+
+Enable:
+
+    hyolib.Engine.printFrameStats = true;
+    hyolib.FastGraphics.printFrameStats = true;
+    hyolib.opencl.GpuTriangleRenderer.printStats = true;
+
+Optional interval:
+
+    hyolib.Engine.profileInterval = 60;
+    hyolib.FastGraphics.profileInterval = 60;
+
+Output examples:
+
+    [hyolib CPU] vertices=... sourceTris=... vertexProject=...ms clipSubmit=...ms drawTotal=...ms
+    [hyolib FRAME] gpuFlush=...ms blit=...ms flushTotal=...ms
+    [hyolib GPU] tris=... tileRefs=... bin=...ms upload=...ms gpu+read=...ms
+
+Use this to separate:
+- vertexProject: CPU vertex/world/camera/projection/lighting preparation
+- clipSubmit: near clipping + fillTriangle queue submission
+- gpuFlush: OpenCL render + readback
+- blit: Java/AWT drawImage to screen
+
+For normal FPS measurement, turn all three flags back to false.

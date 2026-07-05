@@ -1,0 +1,28 @@
+Pixel shader API update
+=======================
+
+New API:
+
+    PixelShader sh = engine.compilePixelShader("""
+    inline int frag(__global const int *texAtlas, __global const int *texDesc,
+                    __global const int *normalAtlas, __global const int *normalDesc,
+                    int texId, int normalId, int color,
+                    float light, float spec, float u, float v, float invZ) {
+        // Direct calculation here.
+        // Return -1 to discard.
+        return color;
+    }
+    """);
+
+    engine.bindPixelShader(sh);   // cheap; can be called per object
+
+compilePixelShader(...) builds/caches the OpenCL program once per unique source.
+bindPixelShader(PixelShader) only switches to the cached shader. If pending triangles exist for the previous shader, the renderer flushes only that shader batch into the persistent GPU framebuffer/depth, without CPU readback.
+
+Default shader has been rewritten so texture sampling, normal sampling, alpha cutout, color multiplication, light, and specular are calculated directly inside frag(...). It no longer depends on sampleAtlas(...) or mulColor(...).
+
+The old convenience call still exists:
+
+    engine.bindPixelShader(code);
+
+but for per-object shaders, prefer compile once + bind handle.

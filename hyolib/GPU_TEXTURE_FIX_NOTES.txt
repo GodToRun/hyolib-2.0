@@ -1,0 +1,10 @@
+GPU texture fix
+===============
+
+- Fixed texture switching with batched GPU rasterizer.
+- Previous GPU batch stored only one active texture, so multiple Elements/textures could render with the last bound texture or no texture.
+- FastGraphics.setTex/setNormal now flushes the current GPU triangle batch before changing GPU texture/normal state.
+- GpuTriangleRenderer now keeps persistent GPU pixel/depth buffers for the whole frame, so multiple texture batches compose correctly with Z-buffering.
+- Final flush reads the accumulated GPU framebuffer back to Java once.
+
+API kept unchanged.
